@@ -1,0 +1,13 @@
+TUTORIAL: COMO EXECUTAR O PROJETO
+
+Optei por construir este projeto usando Tecnologias Web (HTML5, CSS3, e JavaScript Vanilla). 
+O grande benefício disso é que você NÃO precisa baixar e instalar nenhuma linguagem complexa como Python ou bibliotecas pesadas. O projeto roda nativamente em qualquer navegador de internet (Chrome, Edge, Firefox, Brave).
+
+--- REQUISITOS ---
+
+1. Um navegador web moderno (ex: Google Chrome).
+2. Conexão com a internet (Apenas para puxar imagens e dados externos da PokéAPI).
+
+--- COMO UTILIZAR ---
+
+Basta dar dois cliques no arquivo "index.html" que criei na sua pasta. Ele vai abrir no seu navegador e já estará pronto para uso. Simples assim!

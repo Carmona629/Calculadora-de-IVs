@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IVs 1.1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- PAINEL ESQUERDO: CALCULADORA -->
+        <div class="calculator main-panel">
+            <h2>Calculadora de IVs</h2>
+
+            <div class="controls-row" style="align-items: center;">
+                <div class="control-group">
+                    <label>Pokémon / API:</label>
+                    <input type="text" id="pokemon-search" list="pokemon-list" placeholder="Ex: pikachu" autocomplete="off">
+                    <datalist id="pokemon-list"></datalist>
+                    <span id="api-status"></span>
+                </div>
+                <!-- Box dedicada pro Icone do Pokemon atual com tamanho maior (80px) -->
+                <div style="width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; background: var(--header-bg); border-radius: 8px; border: 1px solid var(--border-color);">
+                    <img id="calc-sprite" style="max-height: 100px; max-width: 100px; display: none; transform: scale(1.2);">
+                </div>
+            </div>
+
+            <div class="controls-row">
+                <div class="control-group">
+                    <label>Level:</label>
+                    <input type="number" id="pokemon-level" min="1" max="100" value="50">
+                </div>
+                <div class="control-group">
+                    <label>Nature:</label>
+                    <select id="pokemon-nature"></select>
+                </div>
+            </div>
+
+            <div class="controls-row"
+                style="margin-bottom: 10px; display:flex; justify-content:space-between; flex-wrap:wrap;">
+                <label
+                    style="cursor: pointer; font-weight: bold; font-size: 14px; display:flex; align-items:center; gap: 5px; color: var(--text-color);">
+                    <input type="checkbox" id="mod-status-cb" style="margin:0;"> Status/Base Modificada?
+                </label>
+                <label
+                    style="cursor: pointer; font-weight: bold; font-size: 14px; display:flex; align-items:center; gap: 5px; color: var(--text-color);">
+                    <input type="checkbox" id="all-vitamins" style="margin:0;"> Marcar 25 Vitaminas p/ Todos
+                </label>
+            </div>
+
+            <div class="table-container">
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th id="hdr-hp">HP</th>
+                            <th id="hdr-atk">Atk</th>
+                            <th id="hdr-def">Def</th>
+                            <th id="hdr-spa">Sp. Atk</th>
+                            <th id="hdr-spd">Sp. Def</th>
+                            <th id="hdr-spe">Spd</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="row-status">
+                            <td><b>Status</b></td>
+                            <td><input type="number" data-stat="hp" class="val-actual" value="100"></td>
+                            <td><input type="number" data-stat="atk" class="val-actual" value="100"></td>
+                            <td><input type="number" data-stat="def" class="val-actual" value="100"></td>
+                            <td><input type="number" data-stat="spa" class="val-actual" value="100"></td>
+                            <td><input type="number" data-stat="spd" class="val-actual" value="100"></td>
+                            <td><input type="number" data-stat="spe" class="val-actual" value="100"></td>
+                        </tr>
+                        <tr id="row-evs">
+                            <td><b>Evs</b></td>
+                            <td><input type="number" data-stat="hp" class="val-ev" value="0" min="0" max="252"></td>
+                            <td><input type="number" data-stat="atk" class="val-ev" value="0" min="0" max="252"></td>
+                            <td><input type="number" data-stat="def" class="val-ev" value="0" min="0" max="252"></td>
+                            <td><input type="number" data-stat="spa" class="val-ev" value="0" min="0" max="252"></td>
+                            <td><input type="number" data-stat="spd" class="val-ev" value="0" min="0" max="252"></td>
+                            <td><input type="number" data-stat="spe" class="val-ev" value="0" min="0" max="252"></td>
+                        </tr>
+                        <tr id="row-base" style="display: none;">
+                            <td><b>Base</b></td>
+                            <td><input type="number" data-stat="hp" class="val-base" value="100"></td>
+                            <td><input type="number" data-stat="atk" class="val-base" value="100"></td>
+                            <td><input type="number" data-stat="def" class="val-base" value="100"></td>
+                            <td><input type="number" data-stat="spa" class="val-base" value="100"></td>
+                            <td><input type="number" data-stat="spd" class="val-base" value="100"></td>
+                            <td><input type="number" data-stat="spe" class="val-base" value="100"></td>
+                        </tr>
+                        <tr id="row-vits">
+                            <td><b>25 Vits?</b></td>
+                            <td><input type="checkbox" data-stat="hp" class="val-vit"></td>
+                            <td><input type="checkbox" data-stat="atk" class="val-vit"></td>
+                            <td><input type="checkbox" data-stat="def" class="val-vit"></td>
+                            <td><input type="checkbox" data-stat="spa" class="val-vit"></td>
+                            <td><input type="checkbox" data-stat="spd" class="val-vit"></td>
+                            <td><input type="checkbox" data-stat="spe" class="val-vit"></td>
+                        </tr>
+                        <tr id="row-ivs">
+                            <td><b>IVs</b></td>
+                            <td data-stat="hp" class="val-iv iv-result">-</td>
+                            <td data-stat="atk" class="val-iv iv-result">-</td>
+                            <td data-stat="def" class="val-iv iv-result">-</td>
+                            <td data-stat="spa" class="val-iv iv-result">-</td>
+                            <td data-stat="spd" class="val-iv iv-result">-</td>
+                            <td data-stat="spe" class="val-iv iv-result">-</td>
+                        </tr>
+                        <tr id="row-total">
+                            <td><b>Total</b></td>
+                            <td colspan="6" id="iv-total" style="font-weight: bold; background: var(--header-bg);">-
+                            </td>
+                        </tr>
+                        <tr id="row-judge">
+                            <td><b>Juiz</b></td>
+                            <td colspan="6" id="iv-judge"
+                                style="font-style: italic; color: var(--accent); font-size: 13px;">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PAINEL DIREITO: BARRA LATERAL (PROJEÇÃO) -->
+        <div id="right-sidebar" class="sidebar expanded">
+            <button class="toggle-btn" id="toggle-sidebar" title="Minimizar/Maximizar Projeção">❯</button>
+
+            <div class="sidebar-minimized-label" id="minimized-label">
+                Projeção
+            </div>
+
+            <div class="sidebar-content" id="sidebar-content">
+                <div class="mega-box controls-row" style="margin-bottom: 10px;">
+                    <label style="cursor: pointer; display:flex; align-items:center; gap: 5px; font-weight: bold;">
+                        <input type="checkbox" id="mega-checkbox" disabled>
+                        <span>Forma Especial / Mega</span>
+                    </label>
+                    <select id="mega-select"
+                        style="display: none; width: 100%; margin-top: 5px; padding: 4px; font-size: 12px;"></select>
+                </div>
+
+                <div class="poke-info-header"
+                    style="display: flex; justify-content: space-between; border: 2px solid var(--border-color); padding: 8px; font-weight: bold; font-size: 16px; margin-bottom: 10px; background: var(--header-bg);">
+                    <div id="disp-name">Nome</div>
+                    <div id="disp-lvl">Lvl. 100</div>
+                </div>
+
+                <div class="poke-sprite-box"
+                    style="border: 2px solid var(--border-color); display: flex; justify-content: center; align-items: center; min-height: 150px; background: #fff; margin-bottom: 10px;">
+                    <img id="poke-sprite" src="" style="display: none; max-width: 100%; max-height: 100%;">
+                    <div id="poke-sprite-fallback" style="color: #666; font-style: italic;">Imagem do pokemon</div>
+                </div>
+
+                <table class="proj-table">
+                    <tbody>
+                        <tr>
+                            <td>HP</td>
+                            <td id="proj-base-hp" style="text-align: center; color: #9ca3af; font-size: 13px;">-</td>
+                            <td id="proj-hp">-</td>
+                        </tr>
+                        <tr>
+                            <td>Ataque</td>
+                            <td id="proj-base-atk" style="text-align: center; color: #9ca3af; font-size: 13px;">-</td>
+                            <td id="proj-atk">-</td>
+                        </tr>
+                        <tr>
+                            <td>Defesa</td>
+                            <td id="proj-base-def" style="text-align: center; color: #9ca3af; font-size: 13px;">-</td>
+                            <td id="proj-def">-</td>
+                        </tr>
+                        <tr>
+                            <td>SP. Ataque</td>
+                            <td id="proj-base-spa" style="text-align: center; color: #9ca3af; font-size: 13px;">-</td>
+                            <td id="proj-spa">-</td>
+                        </tr>
+                        <tr>
+                            <td>SP. Defesa</td>
+                            <td id="proj-base-spd" style="text-align: center; color: #9ca3af; font-size: 13px;">-</td>
+                            <td id="proj-spd">-</td>
+                        </tr>
+                        <tr>
+                            <td>Speed</td>
+                            <td id="proj-base-spe" style="text-align: center; color: #9ca3af; font-size: 13px;">-</td>
+                            <td id="proj-spe">-</td>
+                        </tr>
+                    </tbody>
+                    <tfoot style="border-top: 2px solid var(--border-color);">
+                        <tr>
+                            <td style="font-weight: bold;">Poder total</td>
+                            <td id="proj-base-total" style="text-align: center; color: #9ca3af; font-size: 13px; font-weight: bold;">-</td>
+                            <td id="proj-total" style="font-weight: bold;">-</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
